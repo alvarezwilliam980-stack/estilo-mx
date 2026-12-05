@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="Playeras, gorras y sudaderas personalizadas con estilo mexicano. Diseña tu próxima prenda con ESTILO MX.">
+  <title>ESTILO MX | Ropa urbana mexicana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="topbar">ENVÍOS A TODO MÉXICO <span>DISEÑOS QUE LLEVAN TU ORGULLO</span></div>
+  <header class="header">
+    <a class="brand" href="#inicio" aria-label="ESTILO MX, inicio"><span class="crown">♛</span><span>ESTILO <b>MX</b></span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false">☰</button>
+    <nav id="mainNav" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a><a href="#catalogo">Catálogo</a><a href="#personaliza">Personaliza</a><a href="#nosotros">Nosotros</a>
+    </nav>
+    <button class="cart-link" id="goCart" type="button">CARRITO <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">ORGULLO QUE SE LLEVA PUESTO</p>
+        <h1>VISTE TU<br><em>ESTILO</em> MX</h1>
+        <p>Ropa urbana con identidad mexicana. Diseños originales para quienes marcan su propio camino.</p>
+        <a class="btn btn-red" href="#catalogo">EXPLORAR CATÁLOGO <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="hero-art" aria-label="Diseños de ropa ESTILO MX">
+        <div class="shirt"><span>ESTILO <b>MX</b></span></div><div class="hoodie"><span>ESTILO <b>MX</b></span></div>
+        <div class="cap">MX</div><div class="mex-stamp">HECHO CON<br><b>ORGULLO</b><br>MEXICANO</div>
+      </div>
+    </section>
+
+    <div class="ticker"><span>ESTILO PROPIO</span><span>✦</span><span>ORGULLO MEXICANO</span><span>✦</span><span>HECHO PARA TI</span><span>✦</span><span>ESTILO PROPIO</span></div>
+
+    <section class="section" id="catalogo">
+      <div class="section-heading"><div><p class="eyebrow">ENCUENTRA TU FAVORITO</p><h2>EL <em>CATÁLOGO</em></h2></div><p>Diseños urbanos para todos los días.</p></div>
+      <div class="filters" aria-label="Filtrar productos">
+        <button class="filter active" type="button" data-filter="Todos">TODOS</button><button class="filter" type="button" data-filter="Playeras">PLAYERAS</button><button class="filter" type="button" data-filter="Sudaderas">SUDADERAS</button><button class="filter" type="button" data-filter="Gorras">GORRAS</button>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="custom-section" id="personaliza">
+      <div class="custom-intro"><p class="eyebrow">TU IDEA, TU DISEÑO</p><h2>HAZLO<br><em>ÚNICO</em></h2><p>Cuéntanos qué tienes en mente. Creamos prendas personalizadas para expresar tu estilo.</p><span class="custom-badge">DISEÑOS A TU MEDIDA</span></div>
+      <form class="custom-form" id="customForm">
+        <div class="form-row"><label>Nombre<input name="nombre" type="text" autocomplete="name" required></label><label>Correo electrónico<input name="correo" type="email" autocomplete="email" required></label></div>
+        <div class="form-row"><label>Tipo de prenda<select name="prenda" required><option value="">Selecciona una opción</option><option>Playera</option><option>Sudadera</option><option>Gorra</option><option>Otro</option></select></label><label>Talla<input name="talla" type="text" placeholder="Ej. M, G, 30" required></label></div>
+        <label>Cuéntanos sobre tu diseño<textarea name="diseno" rows="4" required></textarea></label>
+        <label class="upload">Imagen de referencia<input id="designFile" name="archivo" type="file" accept="image/*"><span id="fileName">Selecciona una imagen de referencia</span></label>
+        <p class="form-note">Al enviar, podremos contactarte para platicar sobre tu diseño.</p>
+        <button class="btn btn-red" type="submit">ENVIAR SOLICITUD <span aria-hidden="true">→</span></button>
+        <p class="form-note" id="customMessage" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="section about" id="nosotros"><p class="eyebrow">MÁS QUE UNA PRENDA</p><h2>HECHO CON <em>IDENTIDAD</em></h2><p>ESTILO MX celebra la creatividad, la cultura y el orgullo de expresarte a tu manera. Encuentra una pieza que hable de ti o crea un diseño completamente personal.</p></section>
+
+    <section class="section cart-section" id="carrito">
+      <div class="section-heading"><div><p class="eyebrow">TU SELECCIÓN</p><h2>MI <em>CARRITO</em></h2></div><button class="text-button" id="continueShopping" type="button">Seguir comprando</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary"><div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><div class="total"><span>Total estimado</span><strong id="total">$0.00</strong></div><button class="btn btn-red" id="checkout" type="button">SOLICITAR PEDIDO POR WHATSAPP</button><p class="form-note">El envío se cotiza al confirmar tu pedido.</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><a class="brand" href="#inicio"><span>ESTILO <b>MX</b></span></a><p>VISTE TU IDENTIDAD.</p></div>
+    <div><h3>EXPLORA</h3><a href="#catalogo">Catálogo</a><a href="#personaliza">Personaliza tu prenda</a></div>
+    <div><h3>ESTILO MX</h3><a href="#nosotros">Nuestra historia</a><a href="#inicio">Volver al inicio</a></div>
+    <div><h3>CONTACTO</h3><p>Escríbenos para resolver tus dudas y dar vida a tu diseño.</p></div>
+    <div class="copyright">© 2026 ESTILO MX. Todos los derechos reservados.</div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
